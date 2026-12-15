@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiara Laudya Naysila — Junior Web Developer</title>
+  <meta name="description" content="Portofolio dan CV Landing Page Tiara Laudya Naysila, mahasiswa Teknologi Informasi dan Junior Web Developer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --text: #1E293B;
+      --text-muted: #475569;
+      --text-subtle: #64748B;
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --border: #E2E8F0;
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+      --status-dot: #10B981;
+      --error: #DC2626;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-soft: #273549;
+      --text: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --text-subtle: #94A3B8;
+      --primary: #3B82F6;
+      --primary-hover: #60A5FA;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --border: #334155;
+      --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+      --error: #F87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigasi */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary);
+    }
+
+    .theme-toggle svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Section umum */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
+    }
+
+    /* 1. Hero (Split Dua Kolom) */
+    .hero {
+      padding: 64px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .availability-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--status-dot);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero-role {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+
+    .hero-summary {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-muted);
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    .hero-photo-wrap {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hero-photo-frame {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 5;
+      border-radius: 24px;
+      overflow: hidden;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Memfokuskan framing pada bagian wajah & bahu untuk foto potret vertikal */
+      object-position: 50% 22%;
+    }
+
+    /* 2. About */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-card {
+      display: grid;
+      gap: 16px;
+      font-size: 1.02rem;
+      color: var(--text-muted);
+    }
+
+    /* 3. Tech Stack & Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .skill-group h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* 4. Featured Projects (Grid 2 Kartu Sejajar) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .project-role {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background-color: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .project-card h3 {
+      font-size: 1.22rem;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-links .btn {
+      padding: 9px 14px;
+      font-size: 0.88rem;
+    }
+
+    /* 5. Education, Experience & Certifications */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .timeline-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .entry-list {
+      display: grid;
+      gap: 16px;
+      list-style: none;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .entry-meta {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .entry-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* 6. Contact & Collaboration */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-intro {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-size: 0.96rem;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease;
+    }
+
+    a.contact-item:hover {
+      border-color: var(--primary);
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Form ke WhatsApp */
+    .wa-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .wa-form h3 {
+      font-size: 1.15rem;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-feedback {
+      font-size: 0.88rem;
+      min-height: 20px;
+      color: var(--error);
+      font-weight: 500;
+    }
+
+    .form-feedback.is-success {
+      color: var(--status-dot);
+    }
+
+    /* Modal Pratinjau CV */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-size: 1rem;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      background-color: var(--surface-soft);
+      display: flex;
+      justify-content: center;
+    }
+
+    .modal-body img {
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-subtle);
+    }
+
+    /* Responsif Tablet & Mobile */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .projects-grid,
+      .timeline-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo-wrap {
+        justify-content: flex-start;
+        order: -1;
+      }
+
+      .hero-photo-frame {
+        max-width: 240px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      section {
+        padding: 52px 0;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .modal-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">Tiara Laudya<span>.</span></a>
+      <div class="nav-actions">
+        <nav aria-label="Navigasi Utama">
+          <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Tech Stack</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Ubah ke mode gelap" aria-pressed="false">
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span id="theme-label">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero (Split Dua Kolom: Kiri Teks & CTA, Kanan Foto Profil) -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="availability-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Terbuka untuk peluang Junior Web Developer &amp; proyek pembuatan website.</span>
+          </div>
+          <h1 class="hero-title">Tiara Laudya Naysila</h1>
+          <p class="hero-role">Junior Web Developer</p>
+          <p class="hero-summary">
+            Membangun antarmuka web yang bersih, responsif, dan terstruktur untuk tim produk digital maupun kebutuhan website klien.
+          </p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Contact Me</a>
+            <a href="#projects" class="btn btn-secondary">Lihat Proyek</a>
+            <button type="button" id="open-cv-btn" class="btn btn-ghost">Lihat CV Sementara</button>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-frame">
+            <img src="assets/profil.jpeg" alt="Foto profil Tiara Laudya Naysila">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Tentang Saya</span>
+          <h2 class="section-title">Profil Singkat</h2>
+        </div>
+        <div class="card about-card">
+          <p>
+            Saya adalah mahasiswa Program Studi Teknologi Informasi di Fakultas Sains dan Teknologi, Universitas Islam Negeri Salatiga, dengan minat dan fokus utama pada pengembangan web modern. Dalam setiap pengerjaan proyek, saya terbiasa merancang struktur dan alur sistem terlebih dahulu, teliti memeriksa detail tampilan maupun fungsi, serta mengutamakan antarmuka yang bersih dan mudah dipahami pengguna.
+          </p>
+          <p>
+            Bekal tersebut membuat saya terbiasa bekerja dengan dokumentasi yang rapi saat berkolaborasi dalam tim developer, sekaligus mampu menerjemahkan kebutuhan bisnis calon klien menjadi website yang responsif dan fungsional.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Tech Stack & Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Keahlian</span>
+          <h2 class="section-title">Tech Stack &amp; Skills</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="card skill-group">
+            <h3>Bahasa Pemrograman &amp; Markup</h3>
+            <ul class="tag-list">
+              <li class="tag">HTML</li>
+              <li class="tag">CSS</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag">PHP</li>
+            </ul>
+          </div>
+          <div class="card skill-group">
+            <h3>Framework / Library &amp; Styling</h3>
+            <ul class="tag-list">
+              <li class="tag">Bootstrap</li>
+            </ul>
+          </div>
+          <div class="card skill-group">
+            <h3>Tools, Database &amp; Workflow</h3>
+            <ul class="tag-list">
+              <li class="tag">Git &amp; GitHub</li>
+              <li class="tag">VS Code</li>
+              <li class="tag">Figma</li>
+              <li class="tag">MySQL / PostgreSQL</li>
+            </ul>
+          </div>
+          <div class="card skill-group">
+            <h3>Keahlian Pendukung</h3>
+            <ul class="tag-list">
+              <li class="tag">Responsive Web Design</li>
+              <li class="tag">UI/UX &amp; Wireframing</li>
+              <li class="tag">Dokumentasi Alur / Sistem</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Featured Projects (Grid 2 Kartu Sejajar) -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Portofolio</span>
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="card project-card">
+            <div>
+              <span class="project-role">Front-End Developer</span>
+              <h3>Ar-Rantisy Boarding School</h3>
+              <p class="project-desc">
+                Menyajikan informasi profil sekolah/pesantren secara terstruktur dan responsif di berbagai ukuran layar agar mudah dibaca calon wali murid maupun pengunjung.
+              </p>
+              <ul class="tag-list">
+                <li class="tag">HTML</li>
+                <li class="tag">CSS</li>
+                <li class="tag">JavaScript</li>
+              </ul>
+            </div>
+            <div class="project-links">
+              <a href="https://boarding-lemon.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo</a>
+              <a href="https://github.com/laudyanay/boarding.git" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div>
+              <span class="project-role">Front-End &amp; Back-End Developer</span>
+              <h3>Seblakin Aja</h3>
+              <p class="project-desc">
+                Membangun website untuk kebutuhan usaha kuliner/klien dengan tampilan antarmuka yang jelas serta pengelolaan data/alur di sisi back-end.
+              </p>
+              <ul class="tag-list">
+                <li class="tag">HTML</li>
+                <li class="tag">CSS</li>
+                <li class="tag">JavaScript</li>
+                <li class="tag">MySQL</li>
+              </ul>
+            </div>
+            <div class="project-links">
+              <a href="https://seblakinaja.pages.dev" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Education, Experience & Certifications -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Latar Belakang</span>
+          <h2 class="section-title">Education, Experience &amp; Certifications</h2>
+        </div>
+        <div class="timeline-grid">
+          <div class="card timeline-card">
+            <h3>Pendidikan</h3>
+            <ul class="entry-list">
+              <li>
+                <div class="entry-title">S1 Teknologi Informasi</div>
+                <div class="entry-meta">Fakultas Sains dan Teknologi, UIN Salatiga</div>
+                <p class="entry-desc">Mahasiswa Aktif, Masuk Tahun 2025.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card timeline-card">
+            <h3>Pengalaman</h3>
+            <ul class="entry-list">
+              <li>
+                <div class="entry-title">Magang SIRS TI — RSA UGM</div>
+                <div class="entry-meta">Jenjang SMK</div>
+                <p class="entry-desc">
+                  Membantu operasional dan kebutuhan teknis di bagian SIRS TI sesuai arahan tim di lingkungan sistem informasi rumah sakit.
+                </p>
+              </li>
+              <li>
+                <div class="entry-title">Divisi PSDM — HMPS Teknologi Informasi &amp; Proyek</div>
+                <div class="entry-meta">Organisasi &amp; Proyek Web</div>
+                <p class="entry-desc">
+                  Terlibat dalam kegiatan/program kerja di Divisi PSDM HMPS Teknologi Informasi serta pengembangan proyek web dengan alur kerja dan dokumentasi yang terstruktur.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card timeline-card">
+            <h3>Sertifikasi &amp; Pelatihan</h3>
+            <ul class="entry-list">
+              <li>
+                <div class="entry-title">Sertifikat Junior Programmer</div>
+                <div class="entry-meta">Sertifikasi Kompetensi</div>
+                <p class="entry-desc">
+                  Pengakuan kompetensi dasar pemrograman dan kesiapan mengerjakan proyek pengembangan perangkat lunak.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact & Collaboration -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Hubungi Saya</span>
+          <h2 class="section-title">Contact &amp; Collaboration</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="card">
+            <p class="contact-intro">
+              Terbuka untuk undangan wawancara posisi Junior Web Developer maupun diskusi pembuatan website untuk kebutuhan usaha dan proyek Anda.
+            </p>
+            <ul class="contact-list">
+              <li>
+                <a href="https://wa.me/6282137434799" target="_blank" rel="noopener noreferrer" class="contact-item">
+                  <span class="contact-label">WhatsApp</span>
+                  <span class="contact-value">082137434799</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:tiaralaudya46@gmail.com" class="contact-item">
+                  <span class="contact-label">Email</span>
+                  <span class="contact-value">tiaralaudya46@gmail.com</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/laudyanay" target="_blank" rel="noopener noreferrer" class="contact-item">
+                  <span class="contact-label">GitHub</span>
+                  <span class="contact-value">https://github.com/laudyanay</span>
+                </a>
+              </li>
+              <li class="contact-item">
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-value">Belum ditampilkan (profil belum terisi)</span>
+              </li>
+            </ul>
+            <div class="contact-actions">
+              <a href="https://wa.me/6282137434799" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Chat WhatsApp</a>
+              <button type="button" id="contact-cv-btn" class="btn btn-secondary">Pratinjau CV (JPEG)</button>
+            </div>
+          </div>
+
+          <form id="wa-form" class="card wa-form" novalidate>
+            <h3>Kirim Pesan Cepat ke WhatsApp</h3>
+            <div class="form-group">
+              <label for="wa-name">Nama / Perusahaan</label>
+              <input type="text" id="wa-name" class="form-control" placeholder="Contoh: Budi — PT Maju Digital" required>
+            </div>
+            <div class="form-group">
+              <label for="wa-purpose">Keperluan</label>
+              <select id="wa-purpose" class="form-control">
+                <option value="Peluang Kerja / Wawancara Junior Web Developer">Peluang Kerja / Wawancara Junior Web Developer</option>
+                <option value="Konsultasi Proyek Pembuatan Website">Konsultasi Proyek Pembuatan Website</option>
+                <option value="Kolaborasi Lainnya">Kolaborasi Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="wa-message">Pesan</label>
+              <textarea id="wa-message" class="form-control" placeholder="Tuliskan detail singkat keperluan atau jadwal yang diinginkan..." required></textarea>
+            </div>
+            <p id="wa-feedback" class="form-feedback" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary">Kirim Pesan via WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Tiara Laudya Naysila &mdash; Junior Web Developer.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Pratinjau CV Sementara -->
+  <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="cv-modal-title">Pratinjau CV Sementara — Tiara Laudya Naysila</h3>
+        <button type="button" id="close-cv-btn" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <img src="assets/cv.jpeg" alt="Pratinjau CV sementara Tiara Laudya Naysila">
+      </div>
+      <div class="modal-footer">
+        <span>Catatan: Ini adalah pratinjau CV sementara sebelum berkas versi PDF tersedia.</span>
+        <a href="assets/cv.jpeg" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 14px; font-size: 0.85rem;">Buka Ukuran Penuh</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const iconMoon = document.getElementById('icon-moon');
+      const iconSun = document.getElementById('icon-sun');
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        if (isDark) {
+          root.setAttribute('data-theme', 'dark');
+          themeToggle.setAttribute('aria-pressed', 'true');
+          themeToggle.setAttribute('aria-label', 'Ubah ke mode terang');
+          themeLabel.textContent = 'Light Mode';
+          iconMoon.style.display = 'none';
+          iconSun.style.display = 'block';
+        } else {
+          root.removeAttribute('data-theme');
+          themeToggle.setAttribute('aria-pressed', 'false');
+          themeToggle.setAttribute('aria-label', 'Ubah ke mode gelap');
+          themeLabel.textContent = 'Dark Mode';
+          iconMoon.style.display = 'block';
+          iconSun.style.display = 'none';
+        }
+      }
+
+      // Gunakan try/catch agar tetap aman bila browser membatasi localStorage di protokol file://
+      let savedTheme = 'light';
+      try {
+        savedTheme = localStorage.getItem('cv-theme') || 'light';
+      } catch (e) {
+        savedTheme = 'light';
+      }
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener('click', function () {
+        const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem('cv-theme', nextTheme);
+        } catch (e) {
+          // Abaikan jika penyimpanan lokal dibatasi
+        }
+      });
+
+      // Modal pratinjau CV sementara
+      const cvModal = document.getElementById('cv-modal');
+      const openCvBtn = document.getElementById('open-cv-btn');
+      const contactCvBtn = document.getElementById('contact-cv-btn');
+      const closeCvBtn = document.getElementById('close-cv-btn');
+
+      function openCvModal() {
+        cvModal.classList.add('is-open');
+        closeCvBtn.focus();
+      }
+
+      function closeCvModal() {
+        cvModal.classList.remove('is-open');
+      }
+
+      openCvBtn.addEventListener('click', openCvModal);
+      contactCvBtn.addEventListener('click', openCvModal);
+      closeCvBtn.addEventListener('click', closeCvModal);
+
+      cvModal.addEventListener('click', function (event) {
+        if (event.target === cvModal) {
+          closeCvModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && cvModal.classList.contains('is-open')) {
+          closeCvModal();
+        }
+      });
+
+      // Form pengiriman pesan ke WhatsApp
+      const waForm = document.getElementById('wa-form');
+      const waName = document.getElementById('wa-name');
+      const waPurpose = document.getElementById('wa-purpose');
+      const waMessage = document.getElementById('wa-message');
+      const waFeedback = document.getElementById('wa-feedback');
+
+      waForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const name = waName.value.trim();
+        const purpose = waPurpose.value;
+        const message = waMessage.value.trim();
+
+        if (!name || !message) {
+          waFeedback.classList.remove('is-success');
+          waFeedback.textContent = 'Mohon lengkapi nama dan pesan Anda sebelum mengirim ke WhatsApp.';
+          if (!name) {
+            waName.focus();
+          } else {
+            waMessage.focus();
+          }
+          return;
+        }
+
+        const composedText =
+          'Halo Tiara, perkenalkan saya ' + name + '.\n' +
+          'Keperluan: ' + purpose + '\n\n' +
+          message;
+
+        const waUrl = 'https://wa.me/6282137434799?text=' + encodeURIComponent(composedText);
+        waFeedback.classList.add('is-success');
+        waFeedback.textContent = 'Membuka WhatsApp dengan pesan Anda...';
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
+</body>
+</html>
